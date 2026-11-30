@@ -32,106 +32,129 @@ $fw-medium: 500;
 $fw-semibold: 600;
 $fw-bold: 700;
 
-$font-size-legal: 0.625rem; // 10px
-$font-size-label: 0.8125rem; // 13px
-$font-size-small: 0.875rem; // 14px
-$font-size-base: 1rem; // 16px
-$font-size-login: 0.9375rem; // 15px (botón y texto de los campos)
-$font-size-lead: 1.25rem; // 20px
-$font-size-title: 1.75rem; // 28px
-$font-size-logo: 1.92rem; // 30.72px
-$font-size-logo-footer: 2rem; // 32px
-$font-size-price: 2.5rem; // 40px
-$font-size-display: 3rem; // 48px (título del login)
+$font-size-legal: 0.625rem; 
+$font-size-label: 0.8125rem; 
+$font-size-small: 0.875rem; 
+$font-size-base: 1rem; 
+$font-size-login: 0.9375rem; 
+$font-size-lead: 1.25rem; 
+$font-size-title: 1.75rem; 
+$font-size-logo: 1.92rem; 
+$font-size-logo-footer: 2rem; 
+$font-size-price: 2.5rem; 
+$font-size-display: 3rem; 
+$font-size-title-lg: 2.5rem; 
+$font-size-hero-lg: 4rem; 
+$font-size-logo-lg: 3.2rem; 
+$font-size-slogan-lg: 3.5rem; 
+$font-size-display-lg: 3.75rem; 
+
 
 // Alturas de línea
-$line-height-base: 1.5rem; // 24px
-$line-height-hero-text: 1.5625rem; // 25px
-$line-height-lead: 1.75rem; // 28px
-$line-height-card-title: 2rem; // 32px
-$line-height-title: 2.25rem; // 36px
-$line-height-hero-title: 2.375rem; // 38px
-$line-height-slot-label: 1.375rem; // 22px
-$line-height-login: 1.34375rem; // 21.5px
+$line-height-base: 1.5rem; 
+$line-height-hero-text: 1.5625rem; 
+$line-height-lead: 1.75rem;
+$line-height-card-title: 2rem; 
+$line-height-title: 2.25rem; 
+$line-height-hero-title: 2.375rem; 
+$line-height-hero-lg: 1.25;
+$line-height-title-lg: 1.2;
+$line-height-slogan-lg: 1.07;
+$line-height-slot-label: 1.375rem; 
+$line-height-login: 1.34375rem; 
 
 $line-height-slogan: 0.96; // Lema del login
 $line-height-display: 0.98; // Título del login
 $line-height-intro: 1.5; // Descripción del login
 
-$letter-spacing-label: 0.075rem; // 1.2px
-$letter-spacing-tight: -0.02em; // -2 %
-$letter-spacing-wide: 0.02em; // 2 %
-$letter-spacing-button: 0.04em; // 4 %
+$letter-spacing-label: 0.075rem; 
+$letter-spacing-tight: -0.02em; 
+$letter-spacing-wide: 0.02em; 
+$letter-spacing-button: 0.04em; 
 
-// Espaciado (escala de 4px; los intermedios llevan guion)
-$space-1: 0.25rem; // 4
-$space-2: 0.5rem; // 8
-$space-2-5: 0.625rem; // 10
-$space-3: 0.75rem; // 12
-$space-3-5: 0.875rem; // 14
-$space-4: 1rem; // 16
-$space-4-5: 1.125rem; // 18
-$space-5: 1.25rem; // 20
-$space-6: 1.5rem; // 24
-$space-7: 1.75rem; // 28
-$space-8: 2rem; // 32
-$space-10: 2.5rem; // 40
-$space-social: 1.6875rem; // 27 (separación entre redes)
-$space-social-y: 0.9375rem; // 15
+// Espaciado 
+$space-1: 0.25rem; 
+$space-2: 0.5rem; 
+$space-2-5: 0.625rem; 
+$space-3: 0.75rem; 
+$space-3-5: 0.875rem; 
+$space-4: 1rem; 
+$space-4-5: 1.125rem; 
+$space-5: 1.25rem; 
+$space-6: 1.5rem; 
+$space-7: 1.75rem; 
+$space-8: 2rem; 
+$space-10: 2.5rem; 
+$space-12: 3rem; 
+$space-16: 4rem; 
+$space-20: 5rem; 
+$space-social: 1.6875rem; 
+$space-social-y: 0.9375rem; 
 
 // Radios
-$radius-xs: 0.25rem; // 4
-$radius-bar: 0.0625rem; // 1
-$radius-sm: 0.5rem; // 8
-$radius-md: 0.625rem; // 10
-$radius-logo: 0.6rem; // 9.6
-$radius-panel: 0.75rem; // 12
-$radius-lg: 1rem; // 16
-$radius-xl: 1.5rem; // 24
+$radius-xs: 0.25rem; 
+$radius-bar: 0.0625rem; 
+$radius-sm: 0.5rem; 
+$radius-md: 0.625rem; 
+$radius-logo: 0.6rem; 
+$radius-panel: 0.75rem; 
+$radius-lg: 1rem; 
+$radius-xl: 1.5rem; 
 $radius-pill: 999px;
 
 // Tamaños de piezas
-$size-dot: 0.375rem; // 6
-$size-icon: 1.5rem; // 24
-$size-icon-box: 3.5rem; // 56
-$size-logo-mark: 3rem; // 48
-$size-logo-icon: 2.4rem; // 38.4
-$size-social: 1.875rem; // 30
-$size-logo-height: 4.68rem; // 74.88
-$size-login-width: 5.375rem; // 86
-$size-login-height: 3.1875rem; // 51
-$size-hero-content: 15.4375rem; // 247
-$size-schedule-head: 3.5rem; // 56
-$size-schedule-day: 2rem; // 32
-$size-schedule-slot: 3rem; // 48
+$size-dot: 0.375rem; 
+$size-icon: 1.5rem; 
+$size-icon-box: 3.5rem; 
+$size-logo-mark: 3rem; 
+$size-logo-icon: 2.4rem; 
+$size-social: 1.875rem; 
+$size-logo-height: 4.68rem; 
+$size-login-width: 5.375rem; 
+$size-login-height: 3.1875rem; 
+$size-hero-content: 15.4375rem; 
+$size-hero-min-lg: 36rem; 
+$size-hero-text-max: 36rem;
+$size-logo-height-lg: 9.4rem; 
+$size-logo-icon-lg: 4rem; 
+$size-section-title-max: 42rem; 
+$size-section-lead-max: 22rem; 
+$size-footer-brand-max: 27rem; 
+$size-schedule-head: 3.5rem; 
+$size-schedule-day: 2rem; 
+$size-schedule-day-col-lg: 12.5rem;
+$size-schedule-slot: 3rem; 
 
 // Menú hamburguesa
-$size-menu-toggle: 2.75rem; // 44
-$size-menu-option: 3rem; // 48
-$size-menu-bar-width: 1.25rem; // 20
-$size-menu-bar-height: 0.125rem; // 2
-$menu-bar-x: 0.75rem; // 12
-$menu-bar-y-top: 0.875rem; // 14
-$menu-bar-y-middle: 1.3125rem; // 21
-$menu-bar-y-bottom: 1.75rem; // 28
-$menu-bar-shift: 0.4375rem; // 7 (rayas → X)
-$menu-bar-cross-scale: 1.1; // la X mide 22px
+$size-menu-toggle: 2.75rem; 
+$size-menu-option: 3rem; 
+$size-menu-bar-width: 1.25rem;
+$size-menu-bar-height: 0.125rem; 
+$menu-bar-x: 0.75rem; 
+$menu-bar-y-top: 0.875rem; 
+$menu-bar-y-middle: 1.3125rem; 
+$menu-bar-y-bottom: 1.75rem; 
+$menu-bar-shift: 0.4375rem; 
+$menu-bar-cross-scale: 1.1; 
 
 // Página de inicio de sesión
-$size-login-hero: 15.375rem; // 246
-$size-login-slogan: 3.875rem; // 62
-$size-login-title: 5.625rem; // 90
-$size-login-lead: 3.75rem; // 60
-$size-accent-width: 3.5rem; // 56
-$size-accent-height: 0.3125rem; // 5
-$size-field: 3.5rem; // 56
-$size-field-icon: 1.1875rem; // 19
-$size-checkbox: 1.25rem; // 20
-$size-check-icon: 0.8125rem; // 13
-$size-submit: 3.625rem; // 58
-$size-arrow: 1.3125rem; // 21
-$size-signup-width: 6.5625rem; // 105
-$size-signup-height: 2.625rem; // 42
+$size-login-hero: 15.375rem; 
+$size-login-form-max: 26rem; 
+$size-login-slogan-max: 36rem;
+$size-login-slogan-offset: 13rem; 
+$size-login-slogan: 3.875rem; 
+$size-login-title: 5.625rem; 
+$size-login-lead: 3.75rem; 
+$size-accent-width: 3.5rem; 
+$size-accent-height: 0.3125rem; 
+$size-field: 3.5rem; 
+$size-field-icon: 1.1875rem; 
+$size-checkbox: 1.25rem; 
+$size-check-icon: 0.8125rem; 
+$size-submit: 3.625rem; 
+$size-arrow: 1.3125rem; 
+$size-signup-width: 6.5625rem; 
+$size-signup-height: 2.625rem; 
 
 // Bordes y efectos
 $border: 1px solid $color-border;
@@ -146,7 +169,9 @@ $focus-offset: 3px;
 $transition: 0.2s ease;
 
 // Layout: ancho del diseño móvil (342px de contenido + 24px de margen a cada lado)
-$container-width: 24.375rem; // 390
+$container-width: 24.375rem; 
+$container-width-md: 48rem; 
+$container-width-lg: 90rem;
 
 // Breakpoints (mobile first; preparados para la versión de escritorio)
 $breakpoints: (

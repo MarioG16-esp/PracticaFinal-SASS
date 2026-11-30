@@ -50,3 +50,13 @@
   font-weight: $weight;
   line-height: $line-height;
 }
+
+// Oculta un texto a la vista pero lo deja para lectores de pantalla
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip: rect(0 0 0 0);
+}

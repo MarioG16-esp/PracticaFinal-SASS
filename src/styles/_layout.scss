@@ -1,4 +1,3 @@
-
 @use "variables" as v;
 @use "mixins" as m;
 
@@ -7,6 +6,18 @@
   max-width: v.$container-width;
   margin-inline: auto;
   padding-inline: v.$space-6;
+
+  // Tablet: el contenido se ensancha
+  @include m.respond(md) {
+    max-width: v.$container-width-md;
+    padding-inline: v.$space-8;
+  }
+
+  // Escritorio: el margen lateral crece con la pantalla (≈ 76px en 1440px)
+  @include m.respond(lg) {
+    max-width: v.$container-width-lg;
+    padding-inline: clamp(v.$space-10, 5.3vw, v.$space-20);
+  }
 }
 
 // Cabecera: el fondo ocupa todo el ancho; el contenido va en .container
@@ -16,6 +27,13 @@
   padding-block: v.$space-5 v.$space-10;
   color: v.$color-light;
   background: v.$color-dark;
+
+  @include m.respond(lg) {
+    display: flex;
+    flex-direction: column;
+    min-height: v.$size-hero-min-lg;
+    padding-block: v.$space-5 v.$space-16;
+  }
 
   // Capa 1 (Figma): imagen al 20 % de opacidad
   &::before {
@@ -39,11 +57,43 @@
 
   &__inner {
     @include m.stack(v.$space-5);
+
+    // Escritorio: menú y botón arriba a la derecha, logo centrado debajo
+    // y el texto pegado abajo a la izquierda
+    @include m.respond(lg) {
+      display: grid;
+      flex: 1;
+      grid-template: auto auto 1fr / 1fr auto auto;
+      grid-template-areas:
+        ". menu login"
+        "logo logo logo"
+        "content content content";
+      column-gap: v.$space-4;
+      align-items: center;
+
+      .menu {
+        grid-area: menu;
+      }
+
+      .button--login {
+        grid-area: login;
+      }
+
+      .logo {
+        grid-area: logo;
+        justify-self: center;
+      }
+    }
   }
 
   // Fila superior: logo + botón de acceso
   &__bar {
     @include m.flex-between;
+
+    // En escritorio sus hijos se colocan directamente en la rejilla de __inner
+    @include m.respond(lg) {
+      display: contents;
+    }
   }
 
   // Bloque de texto, alineado al fondo de la cabecera
@@ -51,15 +101,39 @@
     @include m.stack(v.$space-4);
     justify-content: flex-end;
     min-height: v.$size-hero-content;
+
+    @include m.respond(lg) {
+      grid-area: content;
+      align-self: end;
+      min-height: 0;
+    }
   }
 
   &__title {
     @include m.type(v.$font-title, v.$font-size-title, v.$line-height-hero-title);
+
+    @include m.respond(lg) {
+      font-size: v.$font-size-hero-lg;
+      line-height: v.$line-height-hero-lg;
+    }
+  }
+
+  // Palabra destacada del título (solo en escritorio)
+  &__highlight {
+    @include m.respond(lg) {
+      color: v.$color-primary;
+    }
   }
 
   &__text {
     @include m.type(v.$font-text, v.$font-size-base, v.$line-height-hero-text, v.$fw-bold);
     color: v.$color-muted;
+
+    @include m.respond(lg) {
+      max-width: v.$size-hero-text-max;
+      font-size: v.$font-size-lead;
+      line-height: v.$line-height-lead;
+    }
   }
 }
 
@@ -68,23 +142,58 @@
   @include m.stack(v.$space-6);
   padding-top: v.$space-10;
 
+  @include m.respond(lg) {
+    gap: v.$space-8;
+    padding-top: v.$space-16;
+  }
+
   // Horarios deja aire antes del footer
   &--spaced-end {
     padding-bottom: v.$space-10;
+
+    @include m.respond(lg) {
+      padding-bottom: v.$space-16;
+    }
   }
 
+  // Escritorio: título a la izquierda y descripción a la derecha
   &__header {
     @include m.stack(v.$space-4);
+
+    @include m.respond(lg) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: v.$space-10;
+
+      .section-title {
+        max-width: v.$size-section-title-max;
+      }
+    }
   }
 
   &__lead {
     @include m.type(v.$font-text, v.$font-size-lead, v.$line-height-lead, v.$fw-bold);
     color: v.$color-muted;
+
+    @include m.respond(lg) {
+      flex-shrink: 0;
+      max-width: v.$size-section-lead-max;
+      font-size: v.$font-size-base;
+      line-height: v.$line-height-base;
+      text-align: right;
+    }
   }
 
-  // Lista vertical de tarjetas (planes)
+  // Lista de tarjetas (info y planes): una columna en móvil, tres en escritorio
   &__list {
     @include m.stack(v.$space-5);
+
+    @include m.respond(lg) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: v.$space-8;
+    }
   }
 }
 
@@ -94,17 +203,37 @@
   color: v.$color-muted;
   background: v.$color-dark;
 
+  @include m.respond(lg) {
+    padding-block: v.$space-12 v.$space-8;
+  }
+
   &__top {
     @include m.stack(v.$space-7);
+
+    // Escritorio: marca, enlaces y redes en una sola fila
+    @include m.respond(lg) {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: v.$space-12;
+    }
   }
 
   &__brand {
     @include m.stack(v.$space-4);
+
+    @include m.respond(lg) {
+      max-width: v.$size-footer-brand-max;
+    }
   }
 
   &__links {
     display: flex;
     gap: v.$space-6;
+
+    @include m.respond(lg) {
+      gap: v.$space-12;
+    }
   }
 
   &__divider {
@@ -112,6 +241,10 @@
     margin: 0;
     border: 0;
     border-top: v.$border-divider;
+
+    @include m.respond(lg) {
+      margin-block: v.$space-8 v.$space-4;
+    }
   }
 
   &__copy {
@@ -127,9 +260,16 @@
 .page--dark {
   color: v.$color-light;
   background: v.$color-page-dark;
+
+  // Escritorio: imagen a la izquierda y formulario a la derecha, a pantalla completa
+  @include m.respond(lg) {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 100vh;
+  }
 }
 
-// Cabecera con imagen y dos capas oscuras 
+// Cabecera con imagen y dos capas oscuras
 .login-hero {
   min-height: v.$size-login-hero;
   padding-top: v.$space-6;
@@ -143,10 +283,22 @@
     ),
     url("../assets/login-hero.jpg") center / cover no-repeat;
 
+  @include m.respond(lg) {
+    display: flex;
+    padding-top: 0;
+  }
+
   &__inner {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
+    @include m.respond(lg) {
+      flex: 1;
+      max-width: none;
+      margin: 0;
+      padding: v.$space-10 v.$space-12;
+    }
   }
 
   &__slogan {
@@ -154,6 +306,26 @@
     min-height: v.$size-login-slogan;
     margin-top: v.$space-10;
     letter-spacing: v.$letter-spacing-tight;
+
+    // Escritorio: tipografía de títulos, más grande y sangrada respecto al logo
+    @include m.respond(lg) {
+      max-width: v.$size-login-slogan-max;
+      min-height: 0;
+      margin: v.$size-login-slogan-offset 0 0 v.$space-20;
+      font-family: v.$font-title;
+      font-size: v.$font-size-slogan-lg;
+      font-weight: v.$fw-regular;
+      line-height: v.$line-height-slogan-lg;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+  }
+
+  // Palabras en verde (solo en escritorio)
+  &__highlight {
+    @include m.respond(lg) {
+      color: v.$color-primary;
+    }
   }
 
   &__accent {
@@ -162,6 +334,11 @@
     margin-top: v.$space-4-5;
     background: v.$color-primary;
     border-radius: v.$radius-pill;
+
+    @include m.respond(lg) {
+      margin-top: v.$space-5;
+      margin-left: v.$space-20;
+    }
   }
 }
 
@@ -170,13 +347,36 @@
   @include m.stack(v.$space-10);
   padding-block: v.$space-8 v.$space-7;
 
+  // Tablet: el formulario no se estira, queda centrado
+  @include m.respond(md) {
+    max-width: 32rem;
+  }
+
+  // Escritorio: ocupa toda la columna derecha con el formulario centrado
+  @include m.respond(lg) {
+    justify-content: space-between;
+    max-width: none;
+    padding: v.$space-10 v.$space-12 v.$space-8;
+  }
+
   &__content {
     @include m.stack(v.$space-8);
+
+    @include m.respond(lg) {
+      gap: v.$space-20;
+      width: 100%;
+      max-width: v.$size-login-form-max;
+      margin-inline: auto;
+    }
   }
 
   &__intro {
     @include m.stack(v.$space-3);
     text-align: center;
+
+    @include m.respond(lg) {
+      gap: v.$space-6;
+    }
   }
 
   &__title {
@@ -184,16 +384,37 @@
     min-height: v.$size-login-title;
     letter-spacing: v.$letter-spacing-wide;
     color: v.$color-surface;
+
+    @include m.respond(lg) {
+      font-size: v.$font-size-display-lg;
+    }
+  }
+
+  // Palabra en verde, en su propia línea (solo en escritorio)
+  &__highlight {
+    @include m.respond(lg) {
+      display: block;
+      color: v.$color-primary;
+    }
   }
 
   &__lead {
     @include m.type(v.$font-text, v.$font-size-lead, v.$line-height-intro, v.$fw-bold);
     min-height: v.$size-login-lead;
     color: v.$color-secondary;
+
+    @include m.respond(lg) {
+      max-width: 25rem;
+      margin-inline: auto;
+    }
   }
 
   &__form {
     @include m.stack(v.$space-8);
+
+    @include m.respond(lg) {
+      gap: v.$space-20;
+    }
   }
 
   &__fields {
@@ -212,137 +433,5 @@
   &__signup-text {
     @include m.type(v.$font-small, v.$font-size-lead, normal, v.$fw-medium);
     color: v.$color-muted;
-  }
-}
-
-// ==========================================
-// DISEÑO RESPONSIVE PARA TABLET Y ESCRITORIO
-// ==========================================
-
-// TABLET: desde 768px
-@include m.respond(md) {
-  .container {
-    max-width: 1200px;
-    padding-inline: 32px;
-  }
-
-  .hero {
-    min-height: 560px;
-    padding-block: 24px 48px;
-
-    &__inner {
-      position: relative;
-      min-height: 488px;
-      gap: 0;
-    }
-
-    &__content {
-      width: 48%;
-      max-width: 540px;
-      min-height: 390px;
-      margin-left: auto;
-      justify-content: center;
-      padding-top: 40px;
-    }
-
-    &__title {
-      font-size: 2.5rem;
-      line-height: 1.2;
-    }
-
-    &__text {
-      font-size: 1.2rem;
-      line-height: 1.6;
-    }
-  }
-
-  // Las tarjetas dejan de estar limitadas a una columna
-  .section__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .section {
-    padding-top: 64px;
-  }
-
-  // Pie de página
-  .footer {
-    &__top {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 40px;
-    }
-
-    &__links {
-      justify-content: space-between;
-    }
-  }
-}
-
-// ESCRITORIO: desde 1024px
-@include m.respond(lg) {
-  .container {
-    max-width: 1280px;
-    padding-inline: 40px;
-  }
-
-  .hero {
-    min-height: 620px;
-
-    &__inner {
-      min-height: 548px;
-    }
-
-    &__content {
-      width: 48%;
-      max-width: 560px;
-      min-height: 440px;
-    }
-
-    &__title {
-      font-size: 3rem;
-      line-height: 1.2;
-    }
-
-    &__text {
-      font-size: 1.3rem;
-    }
-  }
-
-  // Sección informativa: texto a la izquierda,
-  // tarjetas a la derecha
-  #info {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    align-items: center;
-    gap: 48px;
-
-    .section__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  // Planes: tres tarjetas en horizontal
-  #planes {
-    .section__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: stretch;
-    }
-  }
-
-  .plan-card {
-    height: 100%;
-    justify-content: space-between;
-  }
-
-  // Footer de tres columnas
-  .footer {
-    &__top {
-      grid-template-columns: 1.3fr 1.5fr auto;
-      align-items: start;
-      gap: 48px;
-    }
   }
 }

@@ -1,11 +1,15 @@
 // Piezas reutilizables con nombres BEM: bloque__elemento--modificador
-
 @use "variables" as v;
 @use "mixins" as m;
 
 // Título de sección (Info, Planes, Horarios)
 .section-title {
   @include m.type(v.$font-title, v.$font-size-title, v.$line-height-title);
+
+  @include m.respond(lg) {
+    font-size: v.$font-size-title-lg;
+    line-height: v.$line-height-title-lg;
+  }
 }
 
 // Logo de la cabecera
@@ -18,9 +22,21 @@
   background: v.$color-secondary;
   border-radius: v.$radius-logo;
 
+  // Escritorio: logo grande
+  @include m.respond(lg) {
+    gap: v.$space-3;
+    height: v.$size-logo-height-lg;
+    padding-inline: v.$space-8 v.$space-6;
+    border-radius: v.$radius-xl;
+  }
+
   &__text {
     @include m.type(v.$font-title, v.$font-size-logo);
     white-space: nowrap;
+
+    @include m.respond(lg) {
+      font-size: v.$font-size-logo-lg;
+    }
   }
 
   &__icon {
@@ -28,6 +44,11 @@
     width: v.$size-logo-icon;
     height: v.$size-logo-icon;
     fill: currentcolor;
+
+    @include m.respond(lg) {
+      width: v.$size-logo-icon-lg;
+      height: v.$size-logo-icon-lg;
+    }
   }
 }
 
@@ -90,29 +111,119 @@
 
 // Menú hamburguesa (se abre con scripts/menu.js, que añade .menu--open)
 .menu {
-  position: static;
-  margin-top: 20px;
+  position: relative;
 
   &__toggle {
-    display: none;
+    display: block;
+    position: relative;
+    width: v.$size-menu-toggle;
+    height: v.$size-menu-toggle;
+    margin-left: auto;
+    padding: 0;
+    cursor: pointer;
+    background: v.$color-primary;
+    border: 0;
+    border-radius: v.$radius-md;
+    transition: filter v.$transition;
+
+    &:hover {
+      filter: brightness(0.92);
+    }
   }
 
+  // Las tres rayas se convierten en una X al abrir
+  &__bar {
+    position: absolute;
+    left: v.$menu-bar-x;
+    width: v.$size-menu-bar-width;
+    height: v.$size-menu-bar-height;
+    background: v.$color-text;
+    border-radius: v.$radius-bar;
+    transition:
+      transform v.$transition,
+      opacity v.$transition;
+
+    &--top {
+      top: v.$menu-bar-y-top;
+    }
+
+    &--middle {
+      top: v.$menu-bar-y-middle;
+    }
+
+    &--bottom {
+      top: v.$menu-bar-y-bottom;
+    }
+  }
+
+  &--open &__bar--top {
+    transform: translateY(v.$menu-bar-shift) rotate(45deg) scaleX(v.$menu-bar-cross-scale);
+  }
+
+  &--open &__bar--middle {
+    opacity: 0;
+  }
+
+  &--open &__bar--bottom {
+    transform: translateY(-(v.$menu-bar-shift)) rotate(-45deg) scaleX(v.$menu-bar-cross-scale);
+  }
+
+  // Desplegable: flota sobre la cabecera para no mover el resto del contenido
   &__panel {
-    display: flex;
-    position: static;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: v.$z-menu;
+    margin-top: v.$space-2;
+    padding: v.$space-2;
+    background: v.$color-dark;
+    border: v.$border-accent;
+    border-radius: v.$radius-panel;
+  }
+
+  &--open &__panel {
+    display: block;
   }
 
   &__link {
-    min-height: auto;
-    padding: 12px 8px;
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    min-height: v.$size-menu-option;
+    padding-inline: v.$space-4;
+    @include m.type(v.$font-text, v.$font-size-base, v.$line-height-base, v.$fw-bold);
+    color: v.$color-light;
+    text-transform: uppercase;
+    transition: color v.$transition;
+
+    &:hover {
+      color: v.$color-primary;
+    }
+  }
+
+  // Escritorio: sin hamburguesa, los enlaces van en fila
+  @include m.respond(lg) {
+    &__toggle {
+      display: none;
+    }
+
+    &__panel,
+    &--open &__panel {
+      display: flex;
+      position: static;
+      gap: v.$space-1;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+    }
+
+    &__link {
+      min-height: 0;
+      padding: v.$space-3 v.$space-2;
+    }
   }
 }
 
@@ -181,8 +292,10 @@
     color: v.$color-muted;
   }
 
+  // El pie (lista + botón) se pega abajo: las tarjetas quedan alineadas entre sí
   &__footer {
     @include m.stack(v.$space-3);
+    margin-top: auto;
   }
 
   &__list {
@@ -223,6 +336,22 @@
     @include m.type(v.$font-title, v.$font-size-lead);
     text-transform: uppercase;
     border-bottom: v.$border;
+
+    // Escritorio: tabla con una columna por actividad
+    @include m.respond(lg) {
+      display: grid;
+      grid-template-columns: v.$size-schedule-day-col-lg repeat(3, minmax(0, 1fr));
+      text-align: center;
+    }
+  }
+
+  // Títulos de columna: solo se ven en escritorio
+  &__head-col {
+    display: none;
+
+    @include m.respond(lg) {
+      display: block;
+    }
   }
 
   // Fila de un día
@@ -230,6 +359,17 @@
     @include m.stack(v.$space-3);
     padding-block: v.$space-5;
     border-bottom: v.$border;
+
+    @include m.respond(lg) {
+      display: grid;
+      grid-template-columns: v.$size-schedule-day-col-lg repeat(3, minmax(0, 1fr));
+      align-items: center;
+      padding-block: v.$space-8;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
   }
 
   &__day-name {
@@ -238,20 +378,39 @@
     min-height: v.$size-schedule-day;
     @include m.type(v.$font-title, v.$font-size-lead);
     text-transform: uppercase;
+
+    @include m.respond(lg) {
+      justify-content: center;
+      font-size: v.$font-size-base;
+    }
   }
 
   &__slots {
     @include m.stack(v.$space-3);
+
+    // Escritorio: las actividades pasan a ser celdas de la fila del día
+    @include m.respond(lg) {
+      display: contents;
+    }
   }
 
   &__slot {
     @include m.flex-between(v.$space-3);
     min-height: v.$size-schedule-slot;
+
+    @include m.respond(lg) {
+      justify-content: center;
+    }
   }
 
   &__label {
     @include m.type(v.$font-title, v.$font-size-base, v.$line-height-slot-label);
     text-transform: uppercase;
+
+    // En escritorio el nombre ya está en la cabecera de la columna
+    @include m.respond(lg) {
+      @include m.visually-hidden;
+    }
   }
 
   &__time {
@@ -262,6 +421,11 @@
     white-space: nowrap;
     background: v.$color-accent;
     border-radius: v.$radius-sm;
+
+    @include m.respond(lg) {
+      padding: v.$space-2-5 v.$space-4;
+      font-size: v.$font-size-small;
+    }
   }
 }
 
@@ -483,6 +647,12 @@
   @include m.type(v.$font-small, v.$font-size-legal, normal, v.$fw-medium);
   color: v.$color-muted;
 
+  @include m.respond(lg) {
+    width: 100%;
+    max-width: v.$size-login-form-max;
+    margin-inline: auto;
+  }
+
   &__links {
     @include m.row(v.$space-2-5);
     font-weight: v.$fw-bold;
@@ -490,89 +660,5 @@
 
   &__link:hover {
     color: v.$color-light;
-  }
-}
-
-// ==========================================
-// COMPONENTES RESPONSIVE
-// ==========================================
-
-// MENÚ DE ESCRITORIO
-@include m.respond(md) {
-  .menu {
-    position: absolute;
-    top: 24px;
-    right: 32px;
-    z-index: v.$z-menu;
-
-    // Ocultar hamburguesa en escritorio
-    &__toggle {
-      display: none;
-    }
-
-    // Mostrar navegación horizontal
-    &__panel {
-      display: flex;
-      position: static;
-      align-items: center;
-      gap: 24px;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-      border: 0;
-    }
-
-    &__link {
-      min-height: auto;
-      padding: 12px 8px;
-      font-size: 1rem;
-    }
-  }
-}
-
-// HORARIOS EN ESCRITORIO
-@include m.respond(lg) {
-  .schedule {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-    padding: 24px;
-
-    &__head {
-      grid-column: 1 / -1;
-    }
-
-    &__day {
-      min-width: 0;
-      padding: 16px 8px;
-      border-bottom: 0;
-      border-right: v.$border;
-    }
-
-    &__day:last-child {
-      border-right: 0;
-    }
-
-    &__day-name {
-      font-size: 1.1rem;
-    }
-
-    &__slot {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 8px;
-      padding-block: 8px;
-    }
-
-    &__label {
-      font-size: 0.9rem;
-    }
-
-    &__time {
-      max-width: 100%;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      white-space: normal;
-    }
   }
 }
