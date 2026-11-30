@@ -139,9 +139,6 @@
     height: v.$size-menu-bar-height;
     background: v.$color-text;
     border-radius: v.$radius-bar;
-    transition:
-      transform v.$transition,
-      opacity v.$transition;
 
     &--top {
       top: v.$menu-bar-y-top;
@@ -154,18 +151,6 @@
     &--bottom {
       top: v.$menu-bar-y-bottom;
     }
-  }
-
-  &--open &__bar--top {
-    transform: translateY(v.$menu-bar-shift) rotate(45deg) scaleX(v.$menu-bar-cross-scale);
-  }
-
-  &--open &__bar--middle {
-    opacity: 0;
-  }
-
-  &--open &__bar--bottom {
-    transform: translateY(-(v.$menu-bar-shift)) rotate(-45deg) scaleX(v.$menu-bar-cross-scale);
   }
 
   // Desplegable: flota sobre la cabecera para no mover el resto del contenido
