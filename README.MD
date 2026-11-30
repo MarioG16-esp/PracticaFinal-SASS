@@ -57,5 +57,5 @@ npm run preview    # sirve la versión final para probarla
 ## Enlaces
 
 - **Repositorio en GitHub:** [ENLACE REPOSITORIO GITHUB](https://github.com/MarioG16-esp/PracticaFinal-SASS)
-- **Página desplegada (GitHub Pages):** [PEGA AQUÍ EL ENLACE DE LA WEB](https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/)
+- **Página desplegada (GitHub Pages):** [PEGA AQUÍ EL ENLACE DE LA WEB](https://mariog16-esp.github.io/PracticaFinal-SASS/)
 - **Prototipo en Figma:** [ENLACE FIGMA](https://www.figma.com/design/lZ00YOCMDJCITo20vi6e5W/Trabajo-MGO?node-id=85-4&p=f&t=tp798ZpE9Z5NCI5H-0)

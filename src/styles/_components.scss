@@ -90,95 +90,29 @@
 
 // Menú hamburguesa (se abre con scripts/menu.js, que añade .menu--open)
 .menu {
-  position: relative;
+  position: static;
+  margin-top: 20px;
 
   &__toggle {
-    display: block;
-    position: relative;
-    width: v.$size-menu-toggle;
-    height: v.$size-menu-toggle;
-    margin-left: auto;
-    padding: 0;
-    cursor: pointer;
-    background: v.$color-primary;
-    border: 0;
-    border-radius: v.$radius-md;
-    transition: filter v.$transition;
-
-    &:hover {
-      filter: brightness(0.92);
-    }
-  }
-
-  // Las tres rayas se convierten en una X al abrir
-  &__bar {
-    position: absolute;
-    left: v.$menu-bar-x;
-    width: v.$size-menu-bar-width;
-    height: v.$size-menu-bar-height;
-    background: v.$color-text;
-    border-radius: v.$radius-bar;
-    transition:
-      transform v.$transition,
-      opacity v.$transition;
-
-    &--top {
-      top: v.$menu-bar-y-top;
-    }
-
-    &--middle {
-      top: v.$menu-bar-y-middle;
-    }
-
-    &--bottom {
-      top: v.$menu-bar-y-bottom;
-    }
-  }
-
-  &--open &__bar--top {
-    transform: translateY(v.$menu-bar-shift) rotate(45deg) scaleX(v.$menu-bar-cross-scale);
-  }
-
-  &--open &__bar--middle {
-    opacity: 0;
-  }
-
-  &--open &__bar--bottom {
-    transform: translateY(-(v.$menu-bar-shift)) rotate(-45deg) scaleX(v.$menu-bar-cross-scale);
-  }
-
-  // Desplegable: flota sobre la cabecera para no mover el resto del contenido
-  &__panel {
     display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: v.$z-menu;
-    margin-top: v.$space-2;
-    padding: v.$space-2;
-    background: v.$color-dark;
-    border: v.$border-accent;
-    border-radius: v.$radius-panel;
   }
 
-  &--open &__panel {
-    display: block;
+  &__panel {
+    display: flex;
+    position: static;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
   }
 
   &__link {
-    display: flex;
-    align-items: center;
-    min-height: v.$size-menu-option;
-    padding-inline: v.$space-4;
-    @include m.type(v.$font-text, v.$font-size-base, v.$line-height-base, v.$fw-bold);
-    color: v.$color-light;
-    text-transform: uppercase;
-    transition: color v.$transition;
-
-    &:hover {
-      color: v.$color-primary;
-    }
+    min-height: auto;
+    padding: 12px 8px;
+    font-size: 1rem;
   }
 }
 
@@ -556,5 +490,89 @@
 
   &__link:hover {
     color: v.$color-light;
+  }
+}
+
+// ==========================================
+// COMPONENTES RESPONSIVE
+// ==========================================
+
+// MENÚ DE ESCRITORIO
+@include m.respond(md) {
+  .menu {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    z-index: v.$z-menu;
+
+    // Ocultar hamburguesa en escritorio
+    &__toggle {
+      display: none;
+    }
+
+    // Mostrar navegación horizontal
+    &__panel {
+      display: flex;
+      position: static;
+      align-items: center;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    &__link {
+      min-height: auto;
+      padding: 12px 8px;
+      font-size: 1rem;
+    }
+  }
+}
+
+// HORARIOS EN ESCRITORIO
+@include m.respond(lg) {
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    padding: 24px;
+
+    &__head {
+      grid-column: 1 / -1;
+    }
+
+    &__day {
+      min-width: 0;
+      padding: 16px 8px;
+      border-bottom: 0;
+      border-right: v.$border;
+    }
+
+    &__day:last-child {
+      border-right: 0;
+    }
+
+    &__day-name {
+      font-size: 1.1rem;
+    }
+
+    &__slot {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+      padding-block: 8px;
+    }
+
+    &__label {
+      font-size: 0.9rem;
+    }
+
+    &__time {
+      max-width: 100%;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      white-space: normal;
+    }
   }
 }

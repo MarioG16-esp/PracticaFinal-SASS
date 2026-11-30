@@ -214,3 +214,135 @@
     color: v.$color-muted;
   }
 }
+
+// ==========================================
+// DISEÑO RESPONSIVE PARA TABLET Y ESCRITORIO
+// ==========================================
+
+// TABLET: desde 768px
+@include m.respond(md) {
+  .container {
+    max-width: 1200px;
+    padding-inline: 32px;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding-block: 24px 48px;
+
+    &__inner {
+      position: relative;
+      min-height: 488px;
+      gap: 0;
+    }
+
+    &__content {
+      width: 48%;
+      max-width: 540px;
+      min-height: 390px;
+      margin-left: auto;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    &__title {
+      font-size: 2.5rem;
+      line-height: 1.2;
+    }
+
+    &__text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+  }
+
+  // Las tarjetas dejan de estar limitadas a una columna
+  .section__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .section {
+    padding-top: 64px;
+  }
+
+  // Pie de página
+  .footer {
+    &__top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+    }
+
+    &__links {
+      justify-content: space-between;
+    }
+  }
+}
+
+// ESCRITORIO: desde 1024px
+@include m.respond(lg) {
+  .container {
+    max-width: 1280px;
+    padding-inline: 40px;
+  }
+
+  .hero {
+    min-height: 620px;
+
+    &__inner {
+      min-height: 548px;
+    }
+
+    &__content {
+      width: 48%;
+      max-width: 560px;
+      min-height: 440px;
+    }
+
+    &__title {
+      font-size: 3rem;
+      line-height: 1.2;
+    }
+
+    &__text {
+      font-size: 1.3rem;
+    }
+  }
+
+  // Sección informativa: texto a la izquierda,
+  // tarjetas a la derecha
+  #info {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 48px;
+
+    .section__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // Planes: tres tarjetas en horizontal
+  #planes {
+    .section__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+  }
+
+  .plan-card {
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  // Footer de tres columnas
+  .footer {
+    &__top {
+      grid-template-columns: 1.3fr 1.5fr auto;
+      align-items: start;
+      gap: 48px;
+    }
+  }
+}
