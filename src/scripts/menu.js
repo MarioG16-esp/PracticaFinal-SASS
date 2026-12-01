@@ -1,15 +1,17 @@
-// Menú hamburguesa: abre y cierra el desplegable añadiendo .menu--open
+// Menu hamburguesa: abre y cierra el desplegable añadiendo .menu--open
 const menu = document.querySelector('.menu')
 
 if (menu) {
+  //Selecciona el boton
   const toggle = menu.querySelector('.menu__toggle')
 
+  //controla si se abre o cierra
   const setOpen = (open) => {
     menu.classList.toggle('menu--open', open)
     toggle.setAttribute('aria-expanded', String(open))
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
   }
-
+//Detectar el click
   toggle.addEventListener('click', () => {
     setOpen(!menu.classList.contains('menu--open'))
   })
